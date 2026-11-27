@@ -2,663 +2,508 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DataNex Analytics - Power BI, Excel, SQL and Python analytics solutions.">
+<title>DataNex Analytics | Turning Data Into Decisions</title>
 
-  <meta name="description" content="DataNex Analytics provides data analytics, Excel reporting, Power BI dashboards, SQL and Python solutions.">
+<style>
+:root {
+  --navy:#06152e;
+  --navy2:#0b2145;
+  --blue:#1677ff;
+  --cyan:#35b9ff;
+  --light:#f3f7ff;
+  --text:#17243d;
+  --muted:#71809a;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,91%);margin:auto}
 
-  <title>DataNex Analytics | Turning Data Into Decisions</title>
+header{
+  background:var(--navy);
+  color:white;
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid #203454;
+}
+nav{height:76px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;list-style:none;gap:27px;align-items:center}
+.nav-links a{font-size:14px;color:#dce7fa;font-weight:600}
+.nav-links a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:0;color:white;font-size:27px}
+.btn{
+  display:inline-block;background:var(--blue);color:white;
+  padding:13px 23px;border-radius:7px;font-weight:bold;
+  transition:.25s;border:1px solid var(--blue)
+}
+.btn:hover{background:#0757c7;transform:translateY(-3px)}
+.btn-outline{background:transparent;border-color:#8ca9d2;margin-left:10px}
+.btn-outline:hover{background:#17345f}
 
-  <style>
-    :root {
-      --navy: #101d3a;
-      --blue: #2864e8;
-      --light: #f4f7fc;
-      --text: #26334b;
-      --muted: #66738a;
-      --white: #ffffff;
-    }
+.hero{
+  background:radial-gradient(circle at 80% 35%,#123d79 0%,#071a38 43%,#041126 100%);
+  color:white;padding:85px 0 75px;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:45px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5vw,61px);line-height:1.12;margin:20px 0}
+.hero h1 span{color:#398dff}
+.hero-copy{color:#d0def3;font-size:17px;margin-bottom:28px;max-width:520px}
+.tech{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:#d8e8ff;font-size:14px}
+.tech span{padding:7px 0}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+.dashboard{
+  background:#07182e;border:1px solid #29476d;border-radius:15px;
+  padding:17px;box-shadow:0 25px 70px #0008;
+  transform:perspective(900px) rotateY(-3deg);
+}
+.dash-top{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.metric{background:#102947;border:1px solid #1d426b;padding:12px;border-radius:7px}
+.metric small{color:#9cb8db;font-size:10px}
+.metric strong{display:block;color:white;font-size:19px;margin-top:4px}
+.dash-middle{display:grid;grid-template-columns:1.2fr 1fr;gap:9px;margin-top:9px}
+.dash-panel{background:#0c2340;border:1px solid #1b416b;padding:12px;border-radius:8px}
+.dash-panel h4{color:#d6e8ff;font-size:11px;margin-bottom:10px}
+.bar-list{display:flex;align-items:end;height:105px;gap:7px}
+.bar-list i{flex:1;background:linear-gradient(#39baff,#1262db);border-radius:4px 4px 0 0}
+.line-chart{height:105px;width:100%}
+.dash-bottom{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.donut{
+  width:92px;height:92px;border-radius:50%;
+  background:conic-gradient(#1684ff 0 35%,#31c1e9 35% 65%,#845cff 65% 82%,#34577f 82%);
+  margin:auto;position:relative
+}
+.donut:after{content:"";position:absolute;inset:21px;background:#0c2340;border-radius:50%}
+.dash-legend{color:#a9c3e5;font-size:10px;margin-top:8px;text-align:center}
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      line-height: 1.7;
-    }
+section{padding:80px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 42px}
+.section-head .eyebrow{color:var(--blue)}
+.section-head h2{font-size:34px;color:var(--navy);margin:7px 0}
+.section-head p{color:var(--muted)}
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about h2{font-size:34px;color:var(--navy);margin:10px 0 15px}
+.about p{color:var(--muted);margin-bottom:13px}
+.about-box{background:var(--light);border-radius:14px;padding:30px}
+.about-box h3{color:var(--navy);margin-bottom:15px}
+.about-box li{margin:10px 0 10px 20px;color:#4f607c}
 
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
+.services{background:var(--light)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{
+  background:white;padding:27px;border:1px solid #e5ebf5;
+  border-radius:12px;transition:.25s
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #102c5515}
+.service-icon{font-size:32px;margin-bottom:12px}
+.service-card h3{color:var(--navy);font-size:18px;margin-bottom:9px}
+.service-card p{font-size:14px;color:var(--muted)}
 
-    header {
-      background: white;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 15px rgba(0,0,0,.07);
-    }
+.projects{background:#f8faff}
+.project-card{
+  background:white;border:1px solid #e3eaf5;border-radius:13px;
+  overflow:hidden;box-shadow:0 8px 25px #1834560c
+}
+.project-visual{background:#07182e;padding:13px;height:205px}
+.visual-head{display:flex;justify-content:space-between;color:white;font-size:10px;margin-bottom:12px}
+.visual-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.visual-kpi{background:#132e50;color:#d5eaff;padding:8px;border-radius:5px;font-size:9px}
+.visual-kpi strong{display:block;color:#4aa5ff;font-size:15px}
+.visual-content{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.visual-box{background:#102947;border-radius:5px;padding:8px;height:95px}
+.visual-box svg{width:100%;height:75px}
+.project-info{padding:20px}
+.project-tag{
+  display:inline-block;background:#eaf2ff;color:#1266d9;
+  padding:4px 9px;border-radius:5px;font-size:11px;font-weight:bold
+}
+.project-info h3{color:var(--navy);margin:10px 0}
+.project-info p{color:var(--muted);font-size:13px}
+.tools{color:#176cdb;font-size:12px;font-weight:bold;margin-top:12px}
 
-    nav {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+.stats{background:var(--navy);color:white;padding:35px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:20px}
+.stat strong{display:block;color:#55baff;font-size:29px}
+.stat span{font-size:13px;color:#c7d8ef}
 
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--navy);
-    }
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{text-align:center;padding:20px}
+.why-card .service-icon{font-size:35px}
+.why-card h3{color:var(--navy);font-size:16px;margin:8px 0}
+.why-card p{color:var(--muted);font-size:13px}
 
-    .logo span {
-      color: var(--blue);
-    }
+.contact{background:linear-gradient(120deg,#07172f,#10366c);color:white}
+.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:35px;align-items:center}
+.contact h2{font-size:35px;margin:10px 0}
+.contact p{color:#c7d8ef;margin-bottom:22px}
+.contact-info{background:#ffffff12;border:1px solid #ffffff25;padding:25px;border-radius:12px}
+.contact-info h3{margin-bottom:15px}
+.contact-info a{color:#7bc5ff}
+.contact-info p{margin:10px 0}
 
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      list-style: none;
-    }
+footer{background:#030e20;color:#a9bad2;padding:25px 0;text-align:center;font-size:13px}
+footer strong{color:white}
 
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover {
-      color: var(--blue);
-    }
-
-    .menu-btn {
-      display: none;
-      font-size: 26px;
-      border: none;
-      background: none;
-      cursor: pointer;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--blue);
-      color: white;
-      padding: 13px 25px;
-      border-radius: 7px;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    .btn:hover {
-      background: #174bc2;
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      background: linear-gradient(120deg, #101d3a, #183d78);
-      color: white;
-      padding: 115px 0;
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .tag {
-      color: #79a6ff;
-      font-size: 13px;
-      letter-spacing: 2px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 64px);
-      line-height: 1.15;
-      margin: 18px 0;
-    }
-
-    .hero h1 span {
-      color: #79a6ff;
-    }
-
-    .hero p {
-      color: #d5def0;
-      font-size: 18px;
-      margin-bottom: 30px;
-    }
-
-    section {
-      padding: 85px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 45px;
-    }
-
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: 34px;
-      margin: 10px 0;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .about-grid h2 {
-      font-size: 34px;
-      color: var(--navy);
-      margin: 12px 0;
-    }
-
-    .about-grid p {
-      color: var(--muted);
-      margin-bottom: 15px;
-    }
-
-    .about-panel {
-      background: var(--light);
-      padding: 35px;
-      border-radius: 12px;
-    }
-
-    .about-panel h3 {
-      color: var(--navy);
-      margin-bottom: 15px;
-    }
-
-    .about-panel li {
-      margin: 10px 0 10px 20px;
-    }
-
-    .services,
-    .why {
-      background: var(--light);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 23px;
-    }
-
-    .card {
-      background: white;
-      padding: 28px;
-      border: 1px solid #e8edf6;
-      border-radius: 12px;
-      transition: .2s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px rgba(20,40,80,.09);
-    }
-
-    .card-icon {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-
-    .project {
-      border-top: 4px solid var(--blue);
-    }
-
-    .project-label {
-      display: inline-block;
-      background: #edf3ff;
-      color: var(--blue);
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: bold;
-      margin-bottom: 14px;
-    }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-      text-align: center;
-    }
-
-    .why-item {
-      padding: 20px;
-    }
-
-    .why-item h3 {
-      color: var(--navy);
-      margin: 12px 0;
-    }
-
-    .why-item p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .contact {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-    }
-
-    .contact h2 {
-      font-size: 36px;
-      margin-bottom: 15px;
-    }
-
-    .contact p {
-      color: #d1dbef;
-      margin-bottom: 22px;
-    }
-
-    .contact-email {
-      display: block;
-      color: #a9c6ff;
-      margin-top: 22px;
-      font-weight: bold;
-    }
-
-    footer {
-      background: #0a1429;
-      color: #b8c3d8;
-      text-align: center;
-      padding: 25px 0;
-      font-size: 13px;
-    }
-
-    @media (max-width: 800px) {
-      .menu-btn {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 25px;
-        flex-direction: column;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .about-grid,
-      .cards,
-      .why-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 80px 0;
-      }
-
-      section {
-        padding: 65px 0;
-      }
-    }
-  </style>
+@media(max-width:850px){
+ .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+ .dashboard{transform:none}
+ .grid-3{grid-template-columns:repeat(2,1fr)}
+ .why-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .menu{display:block}
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;width:100%;
+  background:#07182e;padding:22px;flex-direction:column;align-items:flex-start
+ }
+ .nav-links.active{display:flex}
+ .hero{padding:65px 0}
+ .grid-3{grid-template-columns:1fr}
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .dash-top{grid-template-columns:repeat(2,1fr)}
+ .section-head h2{font-size:28px}
+ .project-visual{height:205px}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <nav class="container">
-
-    <a href="#home" class="logo">
-      DataNex<span> Analytics</span>
-    </a>
-
-    <button class="menu-btn" id="menuBtn"
-      aria-label="Open navigation">☰</button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#portfolio">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-
-  </nav>
+<nav class="container">
+  <a href="#home" class="logo">DataNex <span>Analytics</span></a>
+  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 </header>
 
 <main>
 
-  <!-- HOME -->
-
-  <section class="hero" id="home">
-    <div class="container hero-content">
-
-      <div class="tag">Welcome to DataNex Analytics</div>
-
-      <h1>
-        Turning Data Into
-        <span>Decisions.</span>
-      </h1>
-
-      <p>
-        Transforming raw business data into meaningful insights
-        through Excel, Power BI, SQL and Python analytics solutions.
-      </p>
-
-      <a href="#services" class="btn">Explore Our Services</a>
-
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+  <div>
+    <div class="eyebrow">Welcome to DataNex Analytics</div>
+    <h1>Turning Data Into <span>Decisions.</span></h1>
+    <p class="hero-copy">
+      We help businesses transform raw data into meaningful insights
+      through dashboards, reporting and analytics solutions using
+      Excel, Power BI, SQL and Python.
+    </p>
+    <a href="#projects" class="btn">Explore Projects →</a>
+    <a href="#contact" class="btn btn-outline">Let's Talk</a>
+    <div class="tech">
+      <span>📊 Power BI</span>
+      <span>📗 Excel</span>
+      <span>🗄️ SQL</span>
+      <span>🐍 Python</span>
     </div>
-  </section>
+  </div>
 
-  <!-- ABOUT -->
-
-  <section id="about">
-    <div class="container about-grid">
-
-      <div>
-        <div class="tag">Who We Are</div>
-
-        <h2>Making Business Data More Valuable</h2>
-
-        <p>
-          DataNex Analytics is an independent analytics startup
-          focused on helping businesses understand their data
-          and make informed decisions.
-        </p>
-
-        <p>
-          We focus on business intelligence, data visualization,
-          Excel reporting and analytical solutions.
-        </p>
-      </div>
-
-      <div class="about-panel">
-        <h3>Our Mission</h3>
-
-        <p>
-          To make data analytics accessible, understandable
-          and useful for businesses of every size.
-        </p>
-
-        <ul>
-          <li>Meaningful business reports</li>
-          <li>Interactive dashboards</li>
-          <li>Data-driven insights</li>
-          <li>Reporting and workflow improvements</li>
-        </ul>
-      </div>
-
+  <!-- Dashboard visual -->
+  <div class="dashboard">
+    <div class="dash-top">
+      <div class="metric"><small>Total Countries</small><strong>195</strong></div>
+      <div class="metric"><small>Population</small><strong>7.8B</strong></div>
+      <div class="metric"><small>Growth Rate</small><strong>2.8%</strong></div>
+      <div class="metric"><small>Life Expectancy</small><strong>72.6</strong></div>
     </div>
-  </section>
-
-  <!-- SERVICES -->
-
-  <section class="services" id="services">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="tag">What We Do</div>
-        <h2>Our Services</h2>
-        <p>Analytics solutions designed to support better business decisions.</p>
+    <div class="dash-middle">
+      <div class="dash-panel">
+        <h4>GLOBAL DATA OVERVIEW</h4>
+        <svg viewBox="0 0 300 120" class="line-chart" role="img" aria-label="Illustrative global trend chart">
+          <path d="M5 100 L40 75 L75 84 L110 55 L145 65 L180 35 L215 44 L250 15 L290 24"
+          fill="none" stroke="#2995ff" stroke-width="3"/>
+          <path d="M5 100 L40 75 L75 84 L110 55 L145 65 L180 35 L215 44 L250 15 L290 24 L290 120 L5 120Z"
+          fill="#1677ff" opacity=".15"/>
+        </svg>
       </div>
-
-      <div class="cards">
-
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <h3>Power BI Dashboards</h3>
-          <p>
-            Interactive dashboards, KPI tracking,
-            business intelligence and data visualization.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">📈</div>
-          <h3>Excel & MIS Reporting</h3>
-          <p>
-            Excel dashboards, data cleaning,
-            automated reports and management information systems.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗄️</div>
-          <h3>SQL & Database Analysis</h3>
-          <p>
-            Data extraction, SQL queries,
-            database analysis and data preparation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🐍</div>
-          <h3>Python Analytics</h3>
-          <p>
-            Data cleaning, exploratory data analysis
-            and analytical automation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🚚</div>
-          <h3>Logistics Analytics</h3>
-          <p>
-            Shipment tracking, carrier performance,
-            delivery analysis and operational reporting.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚙️</div>
-          <h3>Reporting Automation</h3>
-          <p>
-            Streamline repetitive reporting tasks
-            and improve business workflows.
-          </p>
-        </div>
-
+      <div class="dash-panel">
+        <h4>REGIONAL DISTRIBUTION</h4>
+        <div class="donut"></div>
+        <div class="dash-legend">Asia · Europe · Africa · Americas</div>
       </div>
     </div>
-  </section>
-
-  <!-- PORTFOLIO -->
-
-  <section id="portfolio">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="tag">My Work</div>
-        <h2>Analytics Projects</h2>
-        <p>
-          Projects and dashboard concepts discussed as part
-          of our Data Analytics portfolio.
-        </p>
+    <div class="dash-bottom">
+      <div class="dash-panel">
+        <h4>PERFORMANCE TREND</h4>
+        <div class="bar-list">
+          <i style="height:40%"></i><i style="height:60%"></i>
+          <i style="height:50%"></i><i style="height:78%"></i>
+          <i style="height:65%"></i><i style="height:92%"></i>
+          <i style="height:80%"></i>
+        </div>
       </div>
-
-      <div class="cards">
-
-        <div class="card project">
-          <span class="project-label">POWER BI</span>
-
-          <div class="card-icon">🌍</div>
-
-          <h3>Country Analysis Dashboard</h3>
-
-          <p>
-            Country-level data analysis and visualization
-            with comparisons, trends and interactive reporting.
-          </p>
-
-          <p><strong>Technology:</strong> Power BI</p>
+      <div class="dash-panel">
+        <h4>DATA INSIGHTS</h4>
+        <div style="color:#65baff;font-size:12px;line-height:2">
+          ▰ Population Analysis<br>
+          ▰ Growth Comparison<br>
+          ▰ Regional Trends<br>
+          ▰ KPI Monitoring
         </div>
-
-        <div class="card project">
-          <span class="project-label">POWER BI</span>
-
-          <div class="card-icon">👶</div>
-
-          <h3>Infant Data Dashboard</h3>
-
-          <p>
-            Infant-related data visualization with
-            analytical reporting and meaningful insights.
-          </p>
-
-          <p><strong>Technology:</strong> Power BI</p>
-        </div>
-
-        <div class="card project">
-          <span class="project-label">IN PROGRESS</span>
-
-          <div class="card-icon">🚚</div>
-
-          <h3>Logistics Shipment Performance</h3>
-
-          <p>
-            Shipment status, delivery performance,
-            carrier analysis and monthly operational trends.
-          </p>
-
-          <p><strong>Technology:</strong> Excel, SQL, Power BI</p>
-        </div>
-
       </div>
     </div>
-  </section>
+  </div>
+</div>
+</section>
 
-  <!-- WHY DATANEX -->
+<!-- ABOUT -->
+<section id="about" class="about">
+<div class="container about-grid">
+  <div>
+    <div class="eyebrow">About DataNex Analytics</div>
+    <h2>Making Data Work for Your Business</h2>
+    <p>
+      DataNex Analytics is an independent analytics startup focused
+      on helping businesses make better decisions using data.
+    </p>
+    <p>
+      We specialize in Excel reporting, Power BI dashboards,
+      SQL analysis and Python-based data analytics.
+    </p>
+  </div>
+  <div class="about-box">
+    <h3>Our Mission</h3>
+    <p>To make data analytics accessible, practical and valuable for businesses.</p>
+    <ul>
+      <li>Data-driven insights</li>
+      <li>Accurate and reliable reporting</li>
+      <li>Business-focused solutions</li>
+      <li>Continuous improvement</li>
+    </ul>
+  </div>
+</div>
+</section>
 
-  <section class="why">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="tag">Why DataNex</div>
-        <h2>Our Approach</h2>
-        <p>Practical analytics with a focus on business needs.</p>
-      </div>
-
-      <div class="why-grid">
-
-        <div class="why-item">
-          <div class="card-icon">🎯</div>
-          <h3>Business Focus</h3>
-          <p>
-            Focus on useful reporting and real business problems.
-          </p>
-        </div>
-
-        <div class="why-item">
-          <div class="card-icon">💡</div>
-          <h3>Actionable Insights</h3>
-          <p>
-            Make complex information easier to understand.
-          </p>
-        </div>
-
-        <div class="why-item">
-          <div class="card-icon">🤝</div>
-          <h3>Client First</h3>
-          <p>
-            Clear communication and solutions built around client needs.
-          </p>
-        </div>
-
-      </div>
+<!-- SERVICES -->
+<section class="services" id="services">
+<div class="container">
+  <div class="section-head">
+    <div class="eyebrow">What We Do</div>
+    <h2>Our Services</h2>
+    <p>End-to-end analytics solutions for smarter business decisions.</p>
+  </div>
+  <div class="grid-3">
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Power BI Dashboards</h3>
+      <p>Interactive dashboards, KPIs, visualizations and business insights.</p>
     </div>
-  </section>
-
-  <!-- CONTACT -->
-
-  <section class="contact" id="contact">
-    <div class="container">
-
-      <h2>Let's Work Together</h2>
-
-      <p>
-        Have a data analytics or reporting requirement?
-        Let's discuss your project.
-      </p>
-
-      <a class="btn"
-         href="mailto:datanexanalytics@outlook.com?subject=DataNex%20Analytics%20Project%20Enquiry">
-        Contact Us
-      </a>
-
-      <a class="contact-email"
-         href="mailto:datanexanalytics@outlook.com">
-        datanexanalytics@outlook.com
-      </a>
-
+    <div class="service-card">
+      <div class="service-icon">📗</div>
+      <h3>Excel & MIS Reporting</h3>
+      <p>Automated reports, data cleaning, KPI dashboards and MIS solutions.</p>
     </div>
-  </section>
+    <div class="service-card">
+      <div class="service-icon">🗄️</div>
+      <h3>SQL & Database Analysis</h3>
+      <p>Data extraction, queries, database analysis and data preparation.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🐍</div>
+      <h3>Python Analytics</h3>
+      <p>Data cleaning, exploratory analysis and workflow automation.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚚</div>
+      <h3>Logistics Analytics</h3>
+      <p>Shipment tracking, carrier performance and delivery analysis.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <h3>Reporting Automation</h3>
+      <p>Streamline repetitive reporting and improve business workflows.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+<div class="container">
+  <div class="section-head">
+    <div class="eyebrow">Our Work</div>
+    <h2>Featured Analytics Projects</h2>
+    <p>Dashboard concepts and analytics work from our portfolio.</p>
+  </div>
+
+  <div class="grid-3">
+
+    <!-- COUNTRY PROJECT -->
+    <article class="project-card">
+      <div class="project-visual">
+        <div class="visual-head"><span>COUNTRY ANALYSIS</span><span>POWER BI</span></div>
+        <div class="visual-kpis">
+          <div class="visual-kpi">Countries<strong>195</strong></div>
+          <div class="visual-kpi">Population<strong>7.8B</strong></div>
+          <div class="visual-kpi">Growth<strong>2.8%</strong></div>
+        </div>
+        <div class="visual-content">
+          <div class="visual-box">
+            <svg viewBox="0 0 160 75">
+              <path d="M8 30 L28 13 L45 22 L58 10 L73 29 L90 20 L106 36 L124 18 L150 28"
+              fill="none" stroke="#2698ff" stroke-width="3"/>
+              <path d="M8 30 L28 13 L45 22 L58 10 L73 29 L90 20 L106 36 L124 18 L150 28"
+              fill="none" stroke="#2698ff" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <div class="bar-list">
+              <i style="height:40%"></i><i style="height:70%"></i>
+              <i style="height:55%"></i><i style="height:90%"></i>
+              <i style="height:65%"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <span class="project-tag">POWER BI</span>
+        <h3>Country Analysis Dashboard</h3>
+        <p>Country-level data analysis and visualization, with population, regional comparisons and key indicators.</p>
+        <div class="tools">Tools: Power BI</div>
+      </div>
+    </article>
+
+    <!-- INFANT PROJECT -->
+    <article class="project-card">
+      <div class="project-visual">
+        <div class="visual-head"><span>INFANT DATA ANALYSIS</span><span>POWER BI</span></div>
+        <div class="visual-kpis">
+          <div class="visual-kpi">Total Records<strong>Data</strong></div>
+          <div class="visual-kpi">Categories<strong>Analysis</strong></div>
+          <div class="visual-kpi">Insights<strong>Trends</strong></div>
+        </div>
+        <div class="visual-content">
+          <div class="visual-box">
+            <div class="bar-list">
+              <i style="height:45%"></i><i style="height:70%"></i>
+              <i style="height:55%"></i><i style="height:90%"></i>
+              <i style="height:76%"></i>
+            </div>
+          </div>
+          <div class="visual-box">
+            <div class="donut" style="width:70px;height:70px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <span class="project-tag">POWER BI</span>
+        <h3>Infant Data Dashboard</h3>
+        <p>Infant-related data visualization and reporting, exploring data patterns and analytical insights.</p>
+        <div class="tools">Tools: Power BI</div>
+      </div>
+    </article>
+
+    <!-- LOGISTICS PROJECT -->
+    <article class="project-card">
+      <div class="project-visual">
+        <div class="visual-head"><span>LOGISTICS PERFORMANCE</span><span>IN PROGRESS</span></div>
+        <div class="visual-kpis">
+          <div class="visual-kpi">Shipments<strong>Tracking</strong></div>
+          <div class="visual-kpi">Delivery<strong>Status</strong></div>
+          <div class="visual-kpi">Carriers<strong>Analysis</strong></div>
+        </div>
+        <div class="visual-content">
+          <div class="visual-box">
+            <svg viewBox="0 0 160 75">
+              <path d="M5 55 L30 43 L55 50 L80 25 L105 35 L130 14 L155 22"
+              fill="none" stroke="#20b8a0" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <div class="bar-list">
+              <i style="height:60%"></i><i style="height:80%"></i>
+              <i style="height:45%"></i><i style="height:95%"></i>
+              <i style="height:70%"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <span class="project-tag">IN PROGRESS</span>
+        <h3>Logistics Shipment Performance</h3>
+        <p>Shipment tracking, delivery performance, carrier analysis and operational reporting.</p>
+        <div class="tools">Tools: Excel, SQL, Power BI</div>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+<div class="container">
+  <div class="section-head">
+    <div class="eyebrow">Why DataNex</div>
+    <h2>Our Approach</h2>
+    <p>Focused on practical analytics and meaningful business outcomes.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="service-icon">🎯</div><h3>Business Focus</h3><p>Solutions designed around real business needs.</p></div>
+    <div class="why-card"><div class="service-icon">💡</div><h3>Actionable Insights</h3><p>Clear reporting that supports better decisions.</p></div>
+    <div class="why-card"><div class="service-icon">🤝</div><h3>Client First</h3><p>Communication and solutions built around clients.</p></div>
+    <div class="why-card"><div class="service-icon">🔍</div><h3>Quality & Accuracy</h3><p>Careful analysis and dependable reporting.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container contact-grid">
+  <div>
+    <div class="eyebrow">Let's Connect</div>
+    <h2>Let's Work Together</h2>
+    <p>Have a project or business challenge? Let's discuss how data can help your business grow.</p>
+    <a class="btn" href="mailto:datanexanalytics@outlook.com?subject=DataNex%20Analytics%20Enquiry">Email Us →</a>
+  </div>
+  <div class="contact-info">
+    <h3>Contact Information</h3>
+    <p>✉️ Email: <a href="mailto:datanexanalytics@outlook.com">datanexanalytics@outlook.com</a></p>
+    <p>🌐 Location: India | Remote Services</p>
+    <p>💼 Available for project enquiries</p>
+  </div>
+</div>
+</section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
   <div class="container">
-
-    <p>
-      © <span id="year"></span>
-      DataNex Analytics. All Rights Reserved.
-    </p>
-
-    <p>Turning Data Into Decisions.</p>
-
+    <p><strong>DataNex Analytics</strong> | Turning Data Into Decisions.</p>
+    <p>© <span id="year"></span> DataNex Analytics. All rights reserved.</p>
   </div>
 </footer>
 
 <script>
-  const menuBtn = document.getElementById("menuBtn");
-  const navLinks = document.getElementById("navLinks");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-  menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
   });
+});
 
-  document.querySelectorAll(".nav-links a").forEach(function(link) {
-    link.addEventListener("click", function() {
-      navLinks.classList.remove("active");
-    });
-  });
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
